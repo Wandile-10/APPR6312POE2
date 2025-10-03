@@ -1,0 +1,210 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid mt-4" style="background-color:#FFFFFF;">
+    <div class="row">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 style="color:#9ACD32;">📊 Dashboard Overview</h1>
+                <div class="btn-group">
+                    <a href="@Url.Action("Analytics", "Dashboard")" class="btn" style="border:2px solid #9ACD32; color:#9ACD32; background-color:#FFFFFF;">📈 Analytics</a>
+                    <a href="@Url.Action("Users", "Dashboard")" class="btn" style="border:2px solid #FFD700; color:#FFD700; background-color:#FFFFFF;">👥 User Management</a>
+                    <a href="@Url.Action("Settings", "Dashboard")" class="btn" style="border:2px solid #9ACD32; color:#9ACD32; background-color:#FFFFFF;">⚙️ Settings</a>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row mb-5">
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card h-100" style="border:2px solid #9ACD32; background-color:#FFFFFF;">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-3 text-center">
+                                    <div style="color:#9ACD32;" class="display-6">👥</div>
+                                </div>
+                                <div class="col-9">
+                                    <h4 style="color:#9ACD32;" class="card-title">0</h4>
+                                    <p class="card-text text-muted">Total Users</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent" style="border-top:2px solid #9ACD32;">
+                            <small style="color:#9ACD32;">+0 this month</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card h-100" style="border:2px solid #FFD700; background-color:#FFFFFF;">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-3 text-center">
+                                    <div style="color:#FFD700;" class="display-6">🌋</div>
+                                </div>
+                                <div class="col-9">
+                                    <h4 style="color:#FFD700;" class="card-title">0</h4>
+                                    <p class="card-text text-muted">Active Disasters</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent" style="border-top:2px solid #FFD700;">
+                            <small style="color:#FFD700;">0 critical</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card h-100" style="border:2px solid #9ACD32; background-color:#FFFFFF;">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-3 text-center">
+                                    <div style="color:#9ACD32;" class="display-6">❤️</div>
+                                </div>
+                                <div class="col-9">
+                                    <h4 style="color:#9ACD32;" class="card-title">0</h4>
+                                    <p class="card-text text-muted">Total Donations</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent" style="border-top:2px solid #9ACD32;">
+                            <small style="color:#9ACD32;">$0.00 total</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card h-100" style="border:2px solid #FFD700; background-color:#FFFFFF;">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-3 text-center">
+                                    <div style="color:#FFD700;" class="display-6">🤝</div>
+                                </div>
+                                <div class="col-9">
+                                    <h4 style="color:#FFD700;" class="card-title">0</h4>
+                                    <p class="card-text text-muted">Active Volunteers</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent" style="border-top:2px solid #FFD700;">
+                            <small style="color:#FFD700;">5 tasks available</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity and Quick Actions -->
+            <div class="row">
+                <!-- Recent Activity -->
+                <div class="col-lg-8 mb-4">
+                    <div class="card h-100" style="border:2px solid #9ACD32; background-color:#FFFFFF;">
+                        <div class="card-header" style="background-color:#9ACD32; color:#FFFFFF;">
+                            <h5 class="card-title mb-0">🕒 Recent Activity</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="list-group list-group-flush">
+                                <div class="list-group-item d-flex align-items-center">
+                                    <span class="me-3">❤️</span>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0" style="color:#9ACD32;">New donation received</h6>
+                                        <small class="text-muted">2 hours ago</small>
+                                    </div>
+                                </div>
+                                <div class="list-group-item d-flex align-items-center">
+                                    <span class="me-3">🌋</span>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0" style="color:#FFD700;">Flood reported in Coastal Area</h6>
+                                        <small class="text-muted">5 hours ago</small>
+                                    </div>
+                                </div>
+                                <div class="list-group-item d-flex align-items-center">
+                                    <span class="me-3">🤝</span>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0" style="color:#FFD700;">New volunteer registered</h6>
+                                        <small class="text-muted">1 day ago</small>
+                                    </div>
+                                </div>
+                                <div class="list-group-item d-flex align-items-center">
+                                    <span class="me-3">👤</span>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0" style="color:#9ACD32;">New user account created</h6>
+                                        <small class="text-muted">1 day ago</small>
+                                    </div>
+                                </div>
+                                <div class="list-group-item d-flex align-items-center">
+                                    <span class="me-3">❤️</span>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0" style="color:#9ACD32;">Medical supplies donation</h6>
+                                        <small class="text-muted">2 days ago</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="col-lg-4 mb-4">
+                    <div class="card h-100" style="border:2px solid #FFD700; background-color:#FFFFFF;">
+                        <div class="card-header" style="background-color:#FFD700; color:#000000;">
+                            <h5 class="card-title mb-0">🚀 Quick Actions</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a href="@Url.Action("Report", "Disaster")" class="btn" style="border:2px solid #9ACD32; color:#9ACD32;">📢 Report New Disaster</a>
+                                <a href="@Url.Action("Donate", "Donation")" class="btn" style="border:2px solid #9ACD32; color:#9ACD32;">❤️ Process Donation</a>
+                                <a href="@Url.Action("Register", "Volunteer")" class="btn" style="border:2px solid #FFD700; color:#FFD700;">🤝 Register Volunteer</a>
+                                <a href="@Url.Action("ViewUsers", "Dashboard")" class="btn" style="border:2px solid #FFD700; color:#FFD700;">👥 Manage Users</a>
+                                <a href="@Url.Action("Analytics", "Dashboard")" class="btn" style="border:2px solid #9ACD32; color:#9ACD32;">📈 View Analytics</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Status -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card" style="border:2px solid #9ACD32; background-color:#FFFFFF;">
+                        <div class="card-header" style="background-color:#9ACD32; color:#FFFFFF;">
+                            <h5 class="card-title mb-0">🟢 System Status</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-md-3 mb-3">
+                                    <div style="color:#9ACD32;">
+                                        <div class="fs-1">✅</div>
+                                        <h6>Authentication</h6>
+                                        <small class="text-muted">Operational</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div style="color:#9ACD32;">
+                                        <div class="fs-1">✅</div>
+                                        <h6>Database</h6>
+                                        <small class="text-muted">Operational</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div style="color:#9ACD32;">
+                                        <div class="fs-1">✅</div>
+                                        <h6>Payments</h6>
+                                        <small class="text-muted">Operational</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div style="color:#9ACD32;">
+                                        <div class="fs-1">✅</div>
+                                        <h6>Notifications</h6>
+                                        <small class="text-muted">Operational</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

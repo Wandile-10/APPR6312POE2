@@ -1,0 +1,118 @@
+﻿@model List<APPR6312PART2.Models.Donation>
+@{
+    ViewData["Title"] = "All Donations";
+}
+
+<div class="container mt-4" style="background-color:#FFFFFF;">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="mb-0" style="color:#9ACD32;">❤️ All Donations</h1>
+                <div>
+                    <a href="@Url.Action("Donate", "Donation")" class="btn btn-lg me-2" style="background-color:#FFD700; color:#000;">➕ Make Donation</a>
+                    <a href="@Url.Action("Impact", "Donation")" class="btn btn-lg" style="border:2px solid #9ACD32; color:#9ACD32;">📊 View Impact</a>
+                </div>
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="alert text-center" style="background-color:#FFFFFF; border:2px solid #FFD700; color:#000;">
+                    <h4>No donations received yet</h4>
+                    <p>Be the first to make a donation and help communities in need.</p>
+                    <a href="@Url.Action("Donate", "Donation")" class="btn" style="background-color:#9ACD32; color:#FFFFFF;">Make First Donation</a>
+                </div>
+            }
+            else
+            {
+                <div class="card shadow mb-4" style="border:2px solid #9ACD32;">
+                    <div class="card-header" style="background-color:#9ACD32; color:#FFFFFF;">
+                        <h5 class="mb-0">Donation Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <h4 style="color:#9ACD32;">@Model.Count</h4>
+                                <p style="color:#FFD700;">Total Donations</p>
+                            </div>
+                            <div class="col-md-3">
+                                @{
+                                    var totalMonetary = Model.Where(d => d.MonetaryAmount.HasValue).Sum(d => d.MonetaryAmount.Value);
+                                }
+                                <h4 style="color:#FFD700;">$@totalMonetary.ToString("N2")</h4>
+                                <p style="color:#FFD700;">Total Monetary</p>
+                            </div>
+                            <div class="col-md-3">
+                                @{
+                                    var totalItems = Model.Where(d => d.Quantity.HasValue).Sum(d => d.Quantity.Value);
+                                }
+                                <h4 style="color:#9ACD32;">@totalItems.ToString("N0")</h4>
+                                <p style="color:#FFD700;">Total Items</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h4 style="color:#FFD700;">@Model.Count(d => d.IsUrgent)</h4>
+                                <p style="color:#FFD700;">Urgent Donations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive mt-4">
+                    <table class="table table-striped table-hover">
+                        <thead style="background-color:#9ACD32; color:#FFFFFF;">
+                            <tr>
+                                <th>Donor</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Amount/Quantity</th>
+                                <th>Allocation</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var donation in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong style="color:#9ACD32;">@donation.DonorName</strong>
+                                        <br>
+                                        <small style="color:#FFD700;">@donation.Email</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge" style="background-color:#FFD700; color:#000;">@donation.DonationType</span>
+                                        @if (donation.IsUrgent)
+                                        {
+                                            <span class="badge" style="background-color:#FF4500; color:#FFFFFF;">Urgent</span>
+                                        }
+                                    </td>
+                                    <td style="color:#FFD700;">@donation.ItemDescription</td>
+                                    <td>
+                                        @if (donation.MonetaryAmount.HasValue)
+                                        {
+                                            <span style="color:#9ACD32; font-weight:bold;">$@donation.MonetaryAmount.Value.ToString("N2")</span>
+                                        }
+                                        else if (donation.Quantity.HasValue)
+                                        {
+                                            <span style="color:#FFD700; font-weight:bold;">@donation.Quantity.Value.ToString("N0") items</span>
+                                        }
+                                    </td>
+                                    <td style="color:#FFD700;">@donation.AllocationPreference</td>
+                                    <td style="color:#FFD700;">@donation.DonationDate.ToString("MMM dd, yyyy")</td>
+                                    <td>
+                                        <span class="badge" style="background-color:@(donation.Status == "Completed" ? "#9ACD32" : donation.Status == "Processing" ? "#FFD700" : "#A9A9A9"); color:#FFFFFF;">
+                                            @donation.Status
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("Details", "Donation", new { id = donation.DonationId })" class="btn btn-sm" style="border:2px solid #9ACD32; color:#9ACD32;">View</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

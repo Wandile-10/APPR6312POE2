@@ -1,0 +1,190 @@
+﻿@{
+    ViewData["Title"] = "System Analytics";
+}
+
+<div class="container-fluid mt-4" style="background-color: #FFFFFF;">
+    <div class="row">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 style="color:#9ACD32;">📈 System Analytics</h1>
+                <div>
+                    <a href="@Url.Action("Index", "Dashboard")" class="btn btn-outline-success me-2" style="border:2px solid #9ACD32; color:#9ACD32;">📊 Dashboard</a>
+                    <a href="@Url.Action("Users", "Dashboard")" class="btn btn-outline-warning" style="border:2px solid #FFD700; color:#FFD700;">👥 Users</a>
+                </div>
+            </div>
+
+            <!-- Analytics Overview -->
+            <div class="row mb-4">
+                <div class="col-md-3 mb-3">
+                    <div class="card text-center" style="border: 2px solid #9ACD32; background-color:#FFFFFF;">
+                        <div class="card-body">
+                            <div style="color:#9ACD32;" class="display-6">📊</div>
+                            <h4 style="color:#9ACD32;">12 Months</h4>
+                            <p class="text-muted mb-0">Data History</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card text-center" style="border: 2px solid #FFD700; background-color:#FFFFFF;">
+                        <div class="card-body">
+                            <div style="color:#FFD700;" class="display-6">💰</div>
+                            <h4 style="color:#FFD700;">$360,000</h4>
+                            <p class="text-muted mb-0">Total Donations</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card text-center" style="border: 2px solid #9ACD32; background-color:#FFFFFF;">
+                        <div class="card-body">
+                            <div style="color:#9ACD32;" class="display-6">🌍</div>
+                            <h4 style="color:#9ACD32;">16</h4>
+                            <p class="text-muted mb-0">Disasters This Year</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card text-center" style="border: 2px solid #FFD700; background-color:#FFFFFF;">
+                        <div class="card-body">
+                            <div style="color:#FFD700;" class="display-6">🤝</div>
+                            <h4 style="color:#FFD700;">360</h4>
+                            <p class="text-muted mb-0">Volunteers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts and Graphs -->
+            <div class="row">
+                <!-- Monthly Donations -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100" style="border: 2px solid #9ACD32; background-color:#FFFFFF;">
+                        <div class="card-header" style="background-color:#9ACD32; color:#FFFFFF;">
+                            <h5 class="card-title mb-0">💰 Monthly Donations</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="text-center py-4">
+                                <div class="text-muted">Chart visualization placeholder</div>
+                                <small class="text-muted">Monthly donation trends would be displayed here</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disaster Trends -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100" style="border: 2px solid #FFD700; background-color:#FFFFFF;">
+                        <div class="card-header" style="background-color:#FFD700; color:#000000;">
+                            <h5 class="card-title mb-0">🌋 Disaster Trends</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="text-center py-4">
+                                <div class="text-muted">Chart visualization placeholder</div>
+                                <small class="text-muted">Disaster occurrence trends would be displayed here</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Donors and Disaster Distribution -->
+            <div class="row">
+                <!-- Top Donors -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card" style="border: 2px solid #9ACD32; background-color:#FFFFFF;">
+                        <div class="card-header" style="background-color:#9ACD32; color:#FFFFFF;">
+                            <h5 class="card-title mb-0">🏆 Top Donors</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="list-group list-group-flush">
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0" style="color:#9ACD32;">John Smith</h6>
+                                        <small class="text-muted">12 donations</small>
+                                    </div>
+                                    <span style="color:#9ACD32;" class="fw-bold">$5,000</span>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0" style="color:#9ACD32;">Sarah Johnson</h6>
+                                        <small class="text-muted">8 donations</small>
+                                    </div>
+                                    <span style="color:#9ACD32;" class="fw-bold">$3,500</span>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0" style="color:#9ACD32;">Mike Davis</h6>
+                                        <small class="text-muted">15 donations</small>
+                                    </div>
+                                    <span style="color:#9ACD32;" class="fw-bold">$2,800</span>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0" style="color:#9ACD32;">Emily Wilson</h6>
+                                        <small class="text-muted">6 donations</small>
+                                    </div>
+                                    <span style="color:#9ACD32;" class="fw-bold">$2,200</span>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0" style="color:#9ACD32;">Chris Brown</h6>
+                                        <small class="text-muted">10 donations</small>
+                                    </div>
+                                    <span style="color:#9ACD32;" class="fw-bold">$1,800</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disaster Type Distribution -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card" style="border: 2px solid #FFD700; background-color:#FFFFFF;">
+                        <div class="card-header" style="background-color:#FFD700; color:#000000;">
+                            <h5 class="card-title mb-0">🌪️ Disaster Type Distribution</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="list-group list-group-flush">
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span style="color:#9ACD32;">Flood</span>
+                                    <div>
+                                        <span class="badge" style="background-color:#9ACD32;">25</span>
+                                        <small class="text-muted ms-2">35%</small>
+                                    </div>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span style="color:#9ACD32;">Earthquake</span>
+                                    <div>
+                                        <span class="badge" style="background-color:#9ACD32;">18</span>
+                                        <small class="text-muted ms-2">25%</small>
+                                    </div>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span style="color:#FFD700;">Wildfire</span>
+                                    <div>
+                                        <span class="badge" style="background-color:#FFD700; color:#000;">12</span>
+                                        <small class="text-muted ms-2">17%</small>
+                                    </div>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span style="color:#FFD700;">Hurricane</span>
+                                    <div>
+                                        <span class="badge" style="background-color:#FFD700; color:#000;">8</span>
+                                        <small class="text-muted ms-2">11%</small>
+                                    </div>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span style="color:#9ACD32;">Other</span>
+                                    <div>
+                                        <span class="badge bg-info me-2">9</span>
+                                        <small class="text-muted">12%</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

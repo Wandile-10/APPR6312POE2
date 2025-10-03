@@ -1,0 +1,73 @@
+﻿@model APPR6312PART2.Models.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <!-- Card with Green Border -->
+            <div class="card shadow" style="border: 2px solid #9ACD32; background-color: #FFFFFF;">
+
+                <!-- Card Header with Light Green Background -->
+                <div class="card-header text-center py-3" style="background-color: #9ACD32; color: #FFFFFF;">
+                    <h2 class="mb-0">🔑 Welcome Back</h2>
+                    <p class="mb-0" style="color: #FFD700;">Sign in to your account</p>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body p-4">
+                    <form asp-action="Login" method="post">
+                        @if (!ViewData.ModelState.IsValid && ViewData.ModelState[string.Empty]?.Errors.Count > 0)
+                        {
+                            <div class="alert" style="background-color: #FFD700; color: #000;">
+                                @ViewData.ModelState[string.Empty].Errors.First().ErrorMessage
+                            </div>
+                        }
+
+                        <!-- Email Field -->
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-bold" style="color:#9ACD32;">Email Address *</label>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="Enter your email" required style="border: 1px solid #9ACD32;">
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-bold" style="color:#9ACD32;">Password *</label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" required style="border: 1px solid #9ACD32;">
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <!-- Remember Me -->
+                        <div class="mb-3 form-check">
+                            <input asp-for="RememberMe" class="form-check-input" style="border-color:#9ACD32;">
+                            <label asp-for="RememberMe" class="form-check-label" style="color:#9ACD32;">Remember me</label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lg"
+                                    style="background-color: #FFD700; color: #000; border: 2px solid #FFD700;">
+                                Sign In
+                            </button>
+                        </div>
+
+                        <!-- Links -->
+                        <div class="text-center mt-3">
+                            <p class="mb-2">
+                                <a href="#" class="text-decoration-none" style="color: #FFD700;">Forgot your password?</a>
+                            </p>
+                            <p style="color: #000;">
+                                Don't have an account?
+                                <a href="@Url.Action("Register", "Auth")" class="fw-bold text-decoration-none" style="color: #9ACD32;">
+                                    Register here
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

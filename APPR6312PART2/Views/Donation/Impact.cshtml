@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "Donation Impact";
+}
+
+<div class="container mt-4" style="background-color:#FFFFFF;">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="text-center mb-5" style="color:#9ACD32;">📊 Our Collective Impact</h1>
+
+            <!-- Impact Statistics -->
+            <div class="row mb-5">
+                <div class="col-md-3 text-center mb-4">
+                    <div class="card h-100" style="border:2px solid #9ACD32;">
+                        <div class="card-body">
+                            <div class="display-4 fw-bold" style="color:#9ACD32;">0</div>
+                            <p style="color:#FFD700;">Total Donations Received</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 text-center mb-4">
+                    <div class="card h-100" style="border:2px solid #FFD700;">
+                        <div class="card-body">
+                            <div class="display-4 fw-bold" style="color:#FFD700;">$0.00</div>
+                            <p style="color:#FFD700;">Total Monetary Value</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 text-center mb-4">
+                    <div class="card h-100" style="border:2px solid #9ACD32;">
+                        <div class="card-body">
+                            <div class="display-4 fw-bold" style="color:#9ACD32;">0</div>
+                            <p style="color:#FFD700;">Total Items Donated</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 text-center mb-4">
+                    <div class="card h-100" style="border:2px solid #FFD700;">
+                        <div class="card-body">
+                            <div class="display-4 fw-bold" style="color:#FFD700;">0</div>
+                            <p style="color:#FFD700;">Recent Donations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Impact Stories -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="card" style="border:2px solid #9ACD32;">
+                        <div class="card-header" style="background-color:#9ACD32; color:#FFFFFF;">
+                            <h4 class="mb-0">🌟 Stories of Impact</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4 mb-3 text-center">
+                                    <div class="display-6" style="color:#FFD700;">🏠</div>
+                                    <h5 style="color:#9ACD32;">Shelter Provided</h5>
+                                    <p style="color:#FFD700;">Your donations helped provide temporary shelter for 500+ families affected by recent floods.</p>
+                                </div>
+                                <div class="col-md-4 mb-3 text-center">
+                                    <div class="display-6" style="color:#FFD700;">🍲</div>
+                                    <h5 style="color:#9ACD32;">Meals Served</h5>
+                                    <p style="color:#FFD700;">Food donations have served over 10,000 meals to disaster-affected communities.</p>
+                                </div>
+                                <div class="col-md-4 mb-3 text-center">
+                                    <div class="display-6" style="color:#FFD700;">🏥</div>
+                                    <h5 style="color:#9ACD32;">Medical Aid</h5>
+                                    <p style="color:#FFD700;">Medical supplies have supported 25+ healthcare facilities in disaster zones.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Donations -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card" style="border:2px solid #FFD700;">
+                        <div class="card-header" style="background-color:#FFD700; color:#000;">
+                            <h4 class="mb-0">🕒 Recent Donations</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert text-center" style="background-color:#FFFFFF; border:1px solid #FFD700; color:#000;">
+                                <h5>No donations yet</h5>
+                                <p class="mb-0">Be the first to make a donation and see your impact here!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="text-center mt-5">
+                <h3 style="color:#9ACD32;" class="mb-3">Ready to Make an Impact?</h3>
+                <p style="color:#FFD700;" class="mb-4">Join our community of donors and help make a difference today.</p>
+                <a href="@Url.Action("Donate", "Donation")" class="btn" style="background-color:#9ACD32; color:#FFFFFF; font-size:1.2rem; margin-right:10px;">Make a Donation</a>
+                <a href="@Url.Action("ViewDonations", "Donation")" class="btn" style="border:2px solid #FFD700; color:#FFD700; font-size:1.2rem;">View All Donations</a>
+            </div>
+        </div>
+    </div>
+</div>

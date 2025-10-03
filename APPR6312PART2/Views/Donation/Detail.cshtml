@@ -1,0 +1,113 @@
+﻿@model APPR6312PART2.Models.Donation
+@{
+    ViewData["Title"] = "Donation Details";
+}
+
+<div class="container mt-4" style="background-color:#FFFFFF;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow" style="border-color:#9ACD32;">
+                <div class="card-header" style="background-color:#9ACD32; color:#FFFFFF;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2 class="mb-0">Donation Details</h2>
+                        <span class="badge" style="background-color:#FFD700; color:#000; font-weight:bold;">@Model.Status</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Donor Information -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 style="color:#9ACD32;" class="mb-3">👤 Donor Information</h4>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong style="color:#FFD700;">Name:</strong> @Model.DonorName</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong style="color:#FFD700;">Email:</strong> @Model.Email</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong style="color:#FFD700;">Phone:</strong> @Model.PhoneNumber</p>
+                        </div>
+                    </div>
+
+                    <!-- Donation Details -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 style="color:#9ACD32;" class="mb-3">🎁 Donation Details</h4>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong style="color:#FFD700;">Type:</strong> <span class="badge" style="background-color:#FFD700; color:#000;">@Model.DonationType</span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong style="color:#FFD700;">Allocation:</strong> @Model.AllocationPreference</p>
+                        </div>
+                        @if (!string.IsNullOrEmpty(Model.ItemDescription))
+                        {
+                            <div class="col-12">
+                                <p><strong style="color:#FFD700;">Description:</strong> @Model.ItemDescription</p>
+                            </div>
+                        }
+                        @if (Model.Quantity.HasValue)
+                        {
+                            <div class="col-md-6">
+                                <p><strong style="color:#FFD700;">Quantity:</strong> <span style="color:#FFD700; font-weight:bold;">@Model.Quantity.Value.ToString("N0") items</span></p>
+                            </div>
+                        }
+                        @if (Model.MonetaryAmount.HasValue)
+                        {
+                            <div class="col-md-6">
+                                <p><strong style="color:#FFD700;">Amount:</strong> <span style="color:#9ACD32; font-weight:bold;">$@Model.MonetaryAmount.Value.ToString("N2")</span></p>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Delivery Information -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 style="color:#9ACD32;" class="mb-3">🚚 Delivery Information</h4>
+                        </div>
+                        <div class="col-md-6">
+                            <p>
+                                <strong style="color:#FFD700;">Urgent Delivery:</strong>
+                                @if (Model.IsUrgent)
+                                {
+                                    <span class="badge" style="background-color:#FF4C4C; color:#FFFFFF;">Yes - Urgent</span>
+                                }
+                                else
+                                {
+                                    <span class="badge" style="background-color:#6c757d; color:#FFFFFF;">No</span>
+                                }
+                            </p>
+                        </div>
+                        @if (Model.PreferredDate.HasValue)
+                        {
+                            <div class="col-md-6">
+                                <p><strong style="color:#FFD700;">Preferred Date:</strong> @Model.PreferredDate.Value.ToString("MMM dd, yyyy")</p>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Additional Information -->
+                    @if (!string.IsNullOrEmpty(Model.AdditionalNotes))
+                    {
+                        <div class="mb-4">
+                            <h5 style="color:#9ACD32;">📝 Additional Notes</h5>
+                            <p class="p-3 rounded" style="background-color:#FFFFFF; border:1px solid #FFD700;">@Model.AdditionalNotes</p>
+                        </div>
+                    }
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong style="color:#FFD700;">Donation Date:</strong> @Model.DonationDate.ToString("MMM dd, yyyy hh:mm tt")</p>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a href="@Url.Action("ViewDonations", "Donation")" class="btn" style="border:1px solid #9ACD32; color:#9ACD32;">Back to List</a>
+                        <a href="@Url.Action("Donate", "Donation")" class="btn" style="background-color:#9ACD32; color:#FFFFFF;">Make Another Donation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

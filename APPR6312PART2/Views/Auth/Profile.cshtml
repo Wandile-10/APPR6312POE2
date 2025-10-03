@@ -1,0 +1,112 @@
+﻿@model APPR6312PART2.Models.User
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <!-- Card with Light Green Border -->
+            <div class="card shadow" style="border: 2px solid #9ACD32; background-color: #FFFFFF;">
+
+                <!-- Header: Light Green Background, White Text -->
+                <div class="card-header text-center py-3" style="background-color: #9ACD32; color: #FFFFFF;">
+                    <h2 class="mb-0">👤 My Profile</h2>
+                    <p class="mb-0" style="color: #FFD700;">Manage your account information</p>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Profile" method="post">
+                        <!-- Profile Avatar -->
+                        <div class="row mb-4">
+                            <div class="col-12 text-center">
+                                <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                                     style="width: 80px; height: 80px; background-color: #f8f9fa; border: 2px solid #9ACD32;">
+                                    <span class="fw-bold fs-2" style="color: #9ACD32;">
+                                        @Model.FirstName[0]@Model.LastName[0]
+                                    </span>
+                                </div>
+                                <h4 style="color:#9ACD32;">@Model.FirstName @Model.LastName</h4>
+                                <p style="color: #FFD700;">Member since @Model.CreatedAt.ToString("MMM yyyy")</p>
+                            </div>
+                        </div>
+
+                        <!-- First & Last Name -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FirstName" class="form-label fw-bold" style="color:#9ACD32;">First Name *</label>
+                                <input asp-for="FirstName" class="form-control" required style="border: 1px solid #9ACD32;" />
+                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="LastName" class="form-label fw-bold" style="color:#9ACD32;">Last Name *</label>
+                                <input asp-for="LastName" class="form-control" required style="border: 1px solid #9ACD32;" />
+                                <span asp-validation-for="LastName" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Email (disabled) -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" style="color:#9ACD32;">Email Address</label>
+                            <input type="email" class="form-control" value="@Model.Email" disabled style="border: 1px solid #9ACD32; background-color:#FFFFFF;" />
+                            <small style="color: #FFD700;">Email cannot be changed</small>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber" class="form-label fw-bold" style="color:#9ACD32;">Phone Number *</label>
+                            <input asp-for="PhoneNumber" class="form-control" required style="border: 1px solid #9ACD32;" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                        <!-- Account Type -->
+                        <div class="mb-3">
+                            <label asp-for="UserType" class="form-label fw-bold" style="color:#9ACD32;">Account Type *</label>
+                            <select asp-for="UserType" class="form-select" required style="border: 1px solid #9ACD32;">
+                                <option value="Donor">Donor</option>
+                                <option value="Volunteer">Volunteer</option>
+                                <option value="Both">Both Donor and Volunteer</option>
+                                <option value="Supporter">Supporter</option>
+                            </select>
+                            <span asp-validation-for="UserType" class="text-danger"></span>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="@Url.Action("Index", "Home")"
+                               class="btn"
+                               style="background-color: #FFFFFF; color: #9ACD32; border: 2px solid #9ACD32;">
+                                Cancel
+                            </a>
+                            <button type="submit" class="btn"
+                                    style="background-color: #9ACD32; color: #FFFFFF; border: 2px solid #9ACD32;">
+                                Update Profile
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4" />
+
+                    <!-- Account Actions -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="mb-3" style="color:#9ACD32;">Account Actions</h5>
+                            <div class="d-grid gap-2">
+                                <a href="@Url.Action("ChangePassword", "Auth")"
+                                   class="btn"
+                                   style="background-color:#FFFFFF; color:#FFD700; border: 2px solid #FFD700;">
+                                    Change Password
+                                </a>
+                                <a href="@Url.Action("Logout", "Auth")"
+                                   class="btn"
+                                   style="background-color:#FFD700; color:#000000; border: 2px solid #FFD700;">
+                                    Sign Out
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

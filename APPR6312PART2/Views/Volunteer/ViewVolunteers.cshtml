@@ -1,0 +1,112 @@
+﻿@model List<APPR6312PART2.Models.Volunteer>
+@{
+    ViewData["Title"] = "All Volunteers";
+}
+
+<div class="container mt-4" style="background-color:#FFFFFF;">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 style="color:#9ACD32;">🤝 Our Volunteers</h1>
+                <div>
+                    <a href="@Url.Action("Register", "Volunteer")" class="btn btn-warning btn-lg me-2" style="background-color:#FFD700; border-color:#FFD700; color:#000000;">
+                        ➕ Register Volunteer
+                    </a>
+                    <a href="@Url.Action("AvailableTasks", "Volunteer")" class="btn btn-outline-success btn-lg me-2" style="border-color:#9ACD32; color:#9ACD32;">
+                        📋 Available Tasks
+                    </a>
+                    <a href="@Url.Action("VolunteerImpact", "Volunteer")" class="btn btn-outline-warning btn-lg" style="border-color:#FFD700; color:#FFD700;">
+                        📊 Volunteer Impact
+                    </a>
+                </div>
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="alert" style="background-color:#FFFFFF; border:1px solid #FFD700; color:#000000; text-align:center;">
+                    <h4 style="color:#9ACD32;">No volunteers registered yet</h4>
+                    <p>Be the first to register and join our volunteer team.</p>
+                    <a href="@Url.Action("Register", "Volunteer")" class="btn btn-warning" style="background-color:#FFD700; border-color:#FFD700; color:#000000;">Become First Volunteer</a>
+                </div>
+            }
+            else
+            {
+                <div class="card shadow" style="border-color:#9ACD32; background-color:#FFFFFF;">
+                    <div class="card-header" style="background-color:#9ACD32; color:#FFFFFF;">
+                        <h5 class="card-title mb-0">Volunteer Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <h4 style="color:#9ACD32;">@Model.Count</h4>
+                                <p style="color:#FFD700;">Total Volunteers</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h4 style="color:#FFD700;">@Model.Count(v => v.Status == "Active")</h4>
+                                <p style="color:#FFD700;">Active Volunteers</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h4 style="color:#9ACD32;">@Model.Count(v => v.Availability == "Full-time")</h4>
+                                <p style="color:#FFD700;">Full-time Available</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h4 style="color:#FFD700;">@Model.Count(v => v.Skills.Contains("Medical"))</h4>
+                                <p style="color:#FFD700;">Medical Skills</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive mt-4">
+                    <table class="table table-hover" style="background-color:#FFFFFF;">
+                        <thead style="background-color:#9ACD32; color:#FFFFFF;">
+                            <tr>
+                                <th>Volunteer</th>
+                                <th>Contact</th>
+                                <th>Location</th>
+                                <th>Availability</th>
+                                <th>Skills</th>
+                                <th>Status</th>
+                                <th>Registration Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var volunteer in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong style="color:#9ACD32;">@volunteer.FirstName @volunteer.LastName</strong>
+                                    </td>
+                                    <td>
+                                        <small style="color:#FFD700;">@volunteer.Email</small>
+                                        <br>
+                                        <small>@volunteer.PhoneNumber</small>
+                                    </td>
+                                    <td>
+                                        <small>@volunteer.City, @volunteer.State</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge" style="background-color:#FFD700; color:#000000;">@volunteer.Availability</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge" style="background-color:#FFD700; color:#000000;">@volunteer.Skills</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge" style="background-color:@(volunteer.Status == "Active" ? "#9ACD32" : volunteer.Status == "Pending" ? "#FFD700" : "#D3D3D3"); color:#FFFFFF;">
+                                            @volunteer.Status
+                                        </span>
+                                    </td>
+                                    <td>@volunteer.RegistrationDate.ToString("MMM dd, yyyy")</td>
+                                    <td>
+                                        <a href="@Url.Action("Details", "Volunteer", new { id = volunteer.VolunteerId })" class="btn btn-outline-success btn-sm" style="border-color:#9ACD32; color:#9ACD32;">View</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

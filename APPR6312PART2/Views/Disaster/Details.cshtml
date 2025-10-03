@@ -1,0 +1,81 @@
+﻿@model APPR6312PART2.Models.Disaster
+@{
+    ViewData["Title"] = "Disaster Details";
+}
+
+<div class="container mt-4" style="background-color:#FFFFFF;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow" style="border-color:#9ACD32;">
+                <div class="card-header" style="background-color:#9ACD32; color:#FFFFFF;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2 class="mb-0">@Model.DisasterType Incident</h2>
+                        <span class="badge" style="background-color:#FFD700; color:#000; font-size:1rem;">@Model.Severity Severity</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h5 style="color:#9ACD32;">📍 Location</h5>
+                            <p class="fs-5" style="color:#FFD700;">@Model.Location</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 style="color:#9ACD32;">📅 Start Date</h5>
+                            <p class="fs-5" style="color:#FFD700;">@Model.StartDate.ToString("MMM dd, yyyy")</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <h5 style="color:#9ACD32;">📝 Description</h5>
+                        <p class="fs-6" style="color:#FFD700;">@Model.Description</p>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <h5 style="color:#9ACD32;">👥 Affected People</h5>
+                            <p class="fs-5" style="color:#FFD700;">@Model.AffectedPeople.ToString("N0")</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h5 style="color:#9ACD32;">🆘 Required Aid</h5>
+                            <p class="fs-5" style="color:#FFD700;">@(string.IsNullOrEmpty(Model.RequiredAidType) ? "Not specified" : Model.RequiredAidType)</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h5 style="color:#9ACD32;">📋 Reported</h5>
+                            <p class="fs-5" style="color:#FFD700;">@Model.ReportedAt.ToString("MMM dd, yyyy hh:mm tt")</p>
+                        </div>
+                    </div>
+
+                    @if (Model.EndDate.HasValue)
+                    {
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <h5 style="color:#9ACD32;">📅 End Date</h5>
+                                <p class="fs-5" style="color:#FFD700;">@Model.EndDate.Value.ToString("MMM dd, yyyy")</p>
+                            </div>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.ContactPerson) || !string.IsNullOrEmpty(Model.ContactPhone))
+                    {
+                        <div class="alert" style="background-color:#FFD700; color:#000;">
+                            <h5 style="color:#9ACD32;">📞 Contact Information</h5>
+                            @if (!string.IsNullOrEmpty(Model.ContactPerson))
+                            {
+                                <p class="mb-1"><strong>Contact:</strong> @Model.ContactPerson</p>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.ContactPhone))
+                            {
+                                <p class="mb-0"><strong>Phone:</strong> @Model.ContactPhone</p>
+                            }
+                        </div>
+                    }
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a href="@Url.Action("ViewDisasters", "Disaster")" class="btn btn-outline-warning me-md-2" style="color:#FFD700; border-color:#FFD700;">Back to List</a>
+                        <a href="@Url.Action("Report", "Disaster")" class="btn" style="background-color:#FFD700; color:#000; border:none;">Report Another Disaster</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

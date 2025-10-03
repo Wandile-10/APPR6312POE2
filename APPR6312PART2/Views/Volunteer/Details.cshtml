@@ -1,0 +1,129 @@
+﻿@model APPR6312PART2.Models.Volunteer
+@{
+    ViewData["Title"] = "Volunteer Details";
+}
+
+<div class="container mt-4" style="background-color:#FFFFFF;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow" style="border-color:#9ACD32;">
+                <div class="card-header" style="background-color:#9ACD32; color:#FFFFFF;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2 class="mb-0">Volunteer Details</h2>
+                        <span class="badge" style="background-color:#FFD700; color:#000000; font-size:1rem;">@Model.Status</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Personal Information -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 style="color:#9ACD32;" class="mb-3">👤 Personal Information</h4>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Name:</strong> @Model.FirstName @Model.LastName</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Email:</strong> @Model.Email</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Phone:</strong> @Model.PhoneNumber</p>
+                        </div>
+                    </div>
+
+                    <!-- Address Information -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 style="color:#9ACD32;" class="mb-3">📍 Address Information</h4>
+                        </div>
+                        <div class="col-12">
+                            <p><strong>Address:</strong> @Model.Address</p>
+                        </div>
+                        <div class="col-md-4">
+                            <p><strong>City:</strong> @Model.City</p>
+                        </div>
+                        <div class="col-md-4">
+                            <p><strong>State:</strong> @Model.State</p>
+                        </div>
+                        <div class="col-md-4">
+                            <p><strong>Postal Code:</strong> @Model.PostalCode</p>
+                        </div>
+                        <div class="col-12">
+                            <p><strong>Country:</strong> @Model.Country</p>
+                        </div>
+                    </div>
+
+                    <!-- Volunteer Information -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 style="color:#9ACD32;" class="mb-3">🎯 Volunteer Information</h4>
+                        </div>
+                        <div class="col-md-6">
+                            <p>
+                                <strong>Availability:</strong>
+                                <span class="badge" style="background-color:#FFD700; color:#000000;">@Model.Availability</span>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <p>
+                                <strong>Skills:</strong>
+                                <span class="badge" style="background-color:#FFD700; color:#000000;">@Model.Skills</span>
+                            </p>
+                        </div>
+                        <div class="col-12">
+                            <p><strong>Assigned Tasks:</strong> @Model.AssignedTasks</p>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    @if (!string.IsNullOrEmpty(Model.PreviousExperience))
+                    {
+                        <div class="mb-4">
+                            <h5 style="color:#9ACD32;">📝 Previous Experience</h5>
+                            <p class="p-3 rounded" style="background-color:#FFFFFF; border:1px solid #FFD700;">@Model.PreviousExperience</p>
+                        </div>
+                    }
+
+                    <!-- Emergency Contact -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 style="color:#9ACD32;" class="mb-3">🚨 Emergency Contact</h4>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Name:</strong> @Model.EmergencyContactName</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Phone:</strong> @Model.EmergencyContactPhone</p>
+                        </div>
+                    </div>
+
+                    <!-- Health Information -->
+                    @if (!string.IsNullOrEmpty(Model.MedicalConditions) || !string.IsNullOrEmpty(Model.SpecialRequirements))
+                    {
+                        <div class="alert" style="background-color:#FFFFFF; border:1px solid #FFD700; color:#000000;">
+                            <h5 style="color:#9ACD32;">🏥 Health & Safety Information</h5>
+                            @if (!string.IsNullOrEmpty(Model.MedicalConditions))
+                            {
+                                <p class="mb-1"><strong>Medical Conditions:</strong> @Model.MedicalConditions</p>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.SpecialRequirements))
+                            {
+                                <p class="mb-0"><strong>Special Requirements:</strong> @Model.SpecialRequirements</p>
+                            }
+                        </div>
+                    }
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Registration Date:</strong> @Model.RegistrationDate.ToString("MMM dd, yyyy hh:mm tt")</p>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a href="@Url.Action("ViewVolunteers", "Volunteer")" class="btn btn-outline-secondary me-md-2">Back to List</a>
+                        <a href="@Url.Action("Register", "Volunteer")" class="btn" style="background-color:#FFD700; color:#000000;">Register Another Volunteer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

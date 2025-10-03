@@ -1,0 +1,65 @@
+﻿@model List<object>
+@{
+    ViewData["Title"] = "Available Tasks";
+}
+
+<div class="container mt-4" style="background-color:#FFFFFF;">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="text-success" style="color:#9ACD32;">📋 Available Volunteer Tasks</h1>
+                <div>
+                    <a href="@Url.Action("Register", "Volunteer")" class="btn btn-warning btn-lg" style="background-color:#FFD700; border-color:#FFD700; color:#FFFFFF;">
+                        🤝 Register to Volunteer
+                    </a>
+                    <a href="@Url.Action("ViewVolunteers", "Volunteer")" class="btn btn-outline-success btn-lg" style="border-color:#9ACD32; color:#9ACD32;">
+                        👥 View Volunteers
+                    </a>
+                </div>
+            </div>
+
+            <div class="row">
+                @foreach (var task in Model)
+                {
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100" style="border-color:#9ACD32;">
+                            <div class="card-header" style="background-color:#9ACD32; color:#FFFFFF;">
+                                <h5 class="card-title mb-0">@task.GetType().GetProperty("Title").GetValue(task)</h5>
+                                <span class="badge" style="background-color:@(task.GetType().GetProperty("Urgency").GetValue(task).ToString() == "High" ? "#FF4500" : task.GetType().GetProperty("Urgency").GetValue(task).ToString() == "Medium" ? "#FFD700" : "#00BFFF"); color:#FFFFFF;">
+                                    @task.GetType().GetProperty("Urgency").GetValue(task) Priority
+                                </span>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text">@task.GetType().GetProperty("Description").GetValue(task)</p>
+
+                                <div class="mb-3">
+                                    <h6 style="color:#FFD700;">📍 Location</h6>
+                                    <p class="mb-2">@task.GetType().GetProperty("Location").GetValue(task)</p>
+
+                                    <h6 style="color:#FFD700;">⏱️ Duration</h6>
+                                    <p class="mb-2">@task.GetType().GetProperty("Duration").GetValue(task)</p>
+
+                                    <h6 style="color:#FFD700;">🛠️ Skills Required</h6>
+                                    <p class="mb-0">@task.GetType().GetProperty("SkillsRequired").GetValue(task)</p>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <a href="@Url.Action("Register", "Volunteer")" class="btn btn-outline-success btn-sm" style="border-color:#9ACD32; color:#9ACD32;">Apply for this Task</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Call to Action -->
+            <div class="text-center mt-5">
+                <div class="bg-light p-5 rounded" style="background-color:#FFFFFF;">
+                    <h3 style="color:#9ACD32;" class="mb-3">Ready to Make a Difference?</h3>
+                    <p style="color:#FFD700;" class="mb-4">Join our team of dedicated volunteers and help communities in need.</p>
+                    <a href="@Url.Action("Register", "Volunteer")" class="btn btn-success btn-lg me-3" style="background-color:#9ACD32; border-color:#9ACD32; color:#FFFFFF;">Register Now</a>
+                    <a href="@Url.Action("VolunteerImpact", "Volunteer")" class="btn btn-outline-warning btn-lg" style="border-color:#FFD700; color:#FFD700;">See Our Impact</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

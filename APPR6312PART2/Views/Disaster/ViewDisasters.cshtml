@@ -1,0 +1,74 @@
+﻿@model List<APPR6312PART2.Models.Disaster>
+@{
+    ViewData["Title"] = "Current Disasters";
+}
+
+<div class="container mt-4" style="background-color:#FFFFFF;">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 style="color:#9ACD32;">🌋 Current Disasters</h1>
+                <a href="@Url.Action("Report", "Disaster")" class="btn" style="background-color:#FFD700; color:#000; font-weight:bold; font-size:1rem;">
+                    ➕ Report New Disaster
+                </a>
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="alert text-center" style="background-color:#FFD700; color:#000;">
+                    <h4 style="color:#9ACD32;">No disasters reported yet</h4>
+                    <p>Be the first to report a disaster incident to help coordinate relief efforts.</p>
+                    <a href="@Url.Action("Report", "Disaster")" class="btn" style="background-color:#9ACD32; color:#FFFFFF;">Report First Disaster</a>
+                </div>
+            }
+            else
+            {
+                <div class="row">
+                    @foreach (var disaster in Model)
+                    {
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card h-100" style="border-color:#9ACD32;">
+                                <div class="card-header" style="background-color:#9ACD32; color:#FFFFFF;">
+                                    <h5 class="card-title mb-0">@disaster.DisasterType</h5>
+                                    <small style="color:#FFD700;">@disaster.ReportedAt.ToString("MMM dd, yyyy hh:mm tt")</small>
+                                </div>
+                                <div class="card-body">
+                                    <h6 style="color:#FFD700;">📍 @disaster.Location</h6>
+                                    <p class="card-text" style="color:#000;">
+                                        @(disaster.Description.Length > 100 ? disaster.Description.Substring(0, 100) + "..." : disaster.Description)
+                                    </p>
+
+                                    <div class="mb-2">
+                                        @{
+                                            var severityColor = disaster.Severity switch
+                                            {
+                                                "Critical" => "#FF4C4C", // red
+                                                "High" => "#FFA500", // orange
+                                                "Medium" => "#FFD700", // yellow
+                                                "Low" => "#9ACD32", // green
+                                                _ => "#17a2b8" // info/blue
+                                            };
+                                        }
+                                        <span class="badge" style="background-color:@severityColor; color:#FFFFFF;">
+                                            @disaster.Severity Severity
+                                        </span>
+                                        <span class="badge" style="background-color:#6c757d; color:#FFFFFF;">👥 @disaster.AffectedPeople affected</span>
+                                    </div>
+
+                                    @if (!string.IsNullOrEmpty(disaster.RequiredAidType))
+                                    {
+                                        <p class="mb-1"><strong style="color:#FFD700;">Needed:</strong> @disaster.RequiredAidType</p>
+                                    }
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="@Url.Action("Details", "Disaster", new { id = disaster.DisasterId })"
+                                       class="btn btn-outline-success btn-sm" style="border-color:#9ACD32; color:#9ACD32;">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
